@@ -70,6 +70,7 @@ struct ServerImpl : public std::enable_shared_from_this<ServerImpl> {
     std::atomic<bool> running{ false };
     std::atomic<int> active{ 0 }; // 正在处理中的请求数（不含 keep-alive 空闲）
     HttpHandler handler;
+    HttpAuthorizer authorizer;
 
     std::mutex connMtx;
     std::vector<std::shared_ptr<ConnImpl>> conns; // 在途连接（停机时统一 shutdown）

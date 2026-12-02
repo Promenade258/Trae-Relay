@@ -141,7 +141,10 @@ API 支持 `Authorization: Bearer <key>` 和 `X-API-Key: <key>`。开启“任�
 
 ## 从源码构建
 
-需要 Visual Studio 2022（桌面 C++）、Windows SDK 和 CMake 3.20+。
+需要 CMake 3.20+，并选择以下任意一套工具链：
+
+- Visual Studio 2022（桌面 C++）和 Windows SDK。
+- w64devkit（已使用 GCC 16.2、CMake 4.4.4 和 Ninja 1.13.2 验证）。
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
@@ -154,6 +157,15 @@ cmake --build build --config Release --parallel 4
 Remove-Item -LiteralPath .\build -Recurse
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release --parallel 4
+```
+
+使用 w64devkit 时：
+
+```powershell
+$env:Path = 'E:\w64devkit\w64devkit\bin;' + $env:Path
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 4
+ctest --test-dir build --output-on-failure
 ```
 
 ## 仓库内容

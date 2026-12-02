@@ -6,6 +6,7 @@
 #include "upstream/Upstream.h"
 #include <algorithm>
 #include <cctype>
+#include <cstring>
 #include <ctime>
 #include <thread>
 

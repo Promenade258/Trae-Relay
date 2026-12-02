@@ -6,6 +6,7 @@
 #include "common/Settings.h"
 #include "common/SseParser.h"
 #include <chrono>
+#include <cstring>
 #include <exception>
 #include <map>
 #include <thread>

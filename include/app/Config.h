@@ -21,7 +21,7 @@ struct Config {
     int minRequestIntervalMs = 0;
     // ===== startup =====
     bool autoStart = false;              // 仅回显，权威在注册表
-    bool startMinimizedToTray = true;
+    bool startMinimizedToTray = false;
     bool minimizeToTrayOnClose = true;
     std::string trayClickAction = "show";   // show | none
     bool singleInstance = true;
