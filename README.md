@@ -74,7 +74,7 @@ API 支持 `Authorization: Bearer <key>` 和 `X-API-Key: <key>`。开启“任�
 
 ## 使用记录
 
-可查看每次请求使用的模型、输入/输出 Token、缓存命中和个人账号的积分消耗。
+可查看每次请求使用的模型、总输入/输出 Token、缓存输入、新增输入和个人账号的积分消耗。`↓` 后是上游 `prompt_tokens` 总输入，`↑` 后是输出；第二行同时显示缓存输入与未缓存的新增输入。缓存输入仍属于输入 Token，不是免费 Token。
 
 ![Trae Relay 使用记录](docs/images/%E4%BD%BF%E7%94%A8%E8%AE%B0%E5%BD%95%E9%A2%84%E8%A7%88.png)
 
@@ -92,7 +92,8 @@ API 支持 `Authorization: Bearer <key>` 和 `X-API-Key: <key>`。开启“任�
 ## 兼容范围
 
 - 支持文本、多轮对话、图片输入（能力取决于上游模型）、工具调用和 SSE。
-- Chat Completions 支持 `reasoning_content`；Responses 支持 reasoning summary 和 `previous_response_id`。
+- Chat Completions 是无状态协议，客户端每轮必须提交完整对话历史；Relay 不会替客户端补历史。
+- Chat Completions 支持 `reasoning_content`；Responses 支持 reasoning summary 和 `previous_response_id`，需要 Relay 保存并恢复上下文时优先使用 Responses。
 - `stop` 由本地截断正文，最多 4 条；上游仍可能继续消耗额度。
 - `previous_response_id` 默认只保留最近 64 个响应，重启或淘汰后会返回 `previous_response_not_found`。
 - 可通过 `responses.sessionCachePersist` 持久化文本和工具历史，图片不会保存。
@@ -123,6 +124,8 @@ API 支持 `Authorization: Bearer <key>` 和 `X-API-Key: <key>`。开启“任�
 | `logging.enabled` | `true` | 开启日志，可在偏好设置中即时切换 |
 
 开启局域网访问后，其他设备使用 `http://电脑IP:8317/v1`，并放行 Windows 防火墙端口。服务只提供 HTTP，请在可信网络中使用。
+
+服务最多同时保留 64 个连接，单个请求体上限为 64 MiB；鉴权在读取大请求体前完成。Trae 官方用量页中的 `Prompt` 表示一次 API 调用记录，不代表这次调用没有携带上下文。
 
 ## 命令行
 

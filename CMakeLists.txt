@@ -118,3 +118,27 @@ set_target_properties(TraeRelay PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY_DEBUG "${DIST}"
     RUNTIME_OUTPUT_DIRECTORY_RELEASE "${DIST}"
 )
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(TraeRelayTests
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/JsonTests.cpp
+        ${SRC}/common/Json.cpp
+    )
+    target_include_directories(TraeRelayTests PRIVATE ${INC})
+    target_compile_options(TraeRelayTests PRIVATE /utf-8)
+    target_compile_definitions(TraeRelayTests PRIVATE _CRT_SECURE_NO_WARNINGS)
+    add_test(NAME JsonValidation COMMAND TraeRelayTests)
+
+    add_executable(HttpServerTests
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/HttpServerTests.cpp
+        ${SRC}/common/HttpServer.cpp
+        ${SRC}/common/Log.cpp
+    )
+    target_include_directories(HttpServerTests PRIVATE ${INC})
+    target_compile_options(HttpServerTests PRIVATE /utf-8)
+    target_compile_definitions(HttpServerTests PRIVATE
+        _CRT_SECURE_NO_WARNINGS NOMINMAX WIN32_LEAN_AND_MEAN)
+    target_link_libraries(HttpServerTests PRIVATE ws2_32)
+    add_test(NAME HttpLifecycle COMMAND HttpServerTests)
+endif()
