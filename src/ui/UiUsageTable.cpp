@@ -103,7 +103,9 @@ static void paintUsageRows(Canvas& dc, int width, int height, const UsageTableVi
         t.out = usageComma(r.out);
         t.wTotal = measure(t.total);
         t.wOut = measure(t.out);
-        t.hasDetail = r.cacheStatus != "unknown" || cached > 0;
+        // 新记录即使缓存字段缺失也要明确显示“缓存未知”；旧记录没有会话哈希，
+        // 不额外占一行，兼容历史 JSONL。
+        t.hasDetail = !r.sessionIdHash.empty() || r.cacheStatus != "unknown" || cached > 0;
         if (t.hasDetail) {
             t.detail = r.cacheStatus == "unknown" && cached == 0
                 ? L"缓存未知"
